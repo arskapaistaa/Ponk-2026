@@ -6,6 +6,9 @@ namespace GA.Ponk
 	{
 		public static GameManager Instance { get; private set; }
 
+		public int LeftScore { get; private set; }
+		public int RightScore { get; private set; }
+
 		public GameManager()
 		{
 			if (Instance == null)
@@ -19,18 +22,22 @@ namespace GA.Ponk
 			}
 		}
 
-		// TODO: Add support for lives and score here.
+		public void AddPoint(bool leftScored)
+		{
+			if (leftScored)
+			{
+				LeftScore++;
+			}
+			else
+			{
+				RightScore++;
+			}
+		}
 
-		// TODO: Add support for game states here. See GArkanoid as an example.
-		// Game states should include:
-		//  - MainMenu
-		//  - Gameplay
-		//  - Paused
-		//  - GameOver
-		//  - Victory
-
-		// TODO: Add support for saving the game.
-		// This should include saving the current score, lives, ball position
-		// and velocity, paddle position, and any other relevant game state information.
+		public void ResetGame()
+		{
+			LeftScore = 0;
+			RightScore = 0;
+		}
 	}
 }

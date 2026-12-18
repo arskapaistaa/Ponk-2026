@@ -1,14 +1,29 @@
 [gd_scene format=3 uid="uid://dv2hpnjbct7o0"]
 
-[ext_resource type="PackedScene" path="res://Scenes/Paddle.tscn" id="1_paddle"]
-[ext_resource type="PackedScene" path="res://Scenes/Ball.tscn" id="2_ball"]
+[ext_resource type="Script" uid="uid://c0n38g86bhxnv" path="res://Code/Game.cs" id="1_kldst"]
+[ext_resource type="PackedScene" uid="uid://c0agj3rq3i1ng" path="res://Scenes/Paddle.tscn" id="1_paddle"]
+[ext_resource type="Texture2D" uid="uid://cwak6h31n0jf7" path="res://Flag_of_Brazil.svg.webp" id="2_b2bpf"]
+[ext_resource type="PackedScene" uid="uid://bi1vm31rc7mgr" path="res://Scenes/Ball.tscn" id="2_ball"]
 [ext_resource type="PackedScene" path="res://Scenes/Wall.tscn" id="3_wall"]
 
-[node name="Game" type="Node2D" unique_id=1021165916]
+[node name="Game" type="Node2D" unique_id=1021165916 node_paths=PackedStringArray("_ball", "_scoreLabel", "_statusLabel", "_brazil")]
+script = ExtResource("1_kldst")
+_ball = NodePath("Ball")
+_scoreLabel = NodePath("HUD/Score")
+_statusLabel = NodePath("HUD/StarterNotice")
+_brazil = NodePath("EasterEggBackground")
 
 [node name="Background" type="Polygon2D" parent="." unique_id=1245652106]
 color = Color(0.055, 0.09, 0.13, 1)
 polygon = PackedVector2Array(0, 0, 960, 0, 960, 540, 0, 540)
+
+[node name="EasterEggBackground" type="TextureRect" parent="." unique_id=846579764]
+visible = false
+self_modulate = Color(1, 1, 1, 0.2784314)
+custom_maximum_size = Vector2(960, 540)
+offset_right = 1280.0
+offset_bottom = 896.0
+texture = ExtResource("2_b2bpf")
 
 [node name="CenterLine" type="Line2D" parent="." unique_id=810710162]
 points = PackedVector2Array(480, 12, 480, 528)
@@ -23,9 +38,13 @@ position = Vector2(480, 534)
 
 [node name="LeftPaddle" parent="." unique_id=2137061884 instance=ExtResource("1_paddle")]
 position = Vector2(64, 270)
+UpAction = "left_up"
+DownAction = "left_down"
 
 [node name="RightPaddle" parent="." unique_id=1273576600 instance=ExtResource("1_paddle")]
 position = Vector2(896, 270)
+UpAction = "right_up"
+DownAction = "right_down"
 
 [node name="Ball" parent="." unique_id=2031694867 instance=ExtResource("2_ball")]
 position = Vector2(480, 270)
@@ -44,10 +63,11 @@ horizontal_alignment = 1
 
 [node name="StarterNotice" type="Label" parent="HUD" unique_id=983595624]
 offset_left = 180.0
-offset_top = 494.0
+offset_top = 478.0
 offset_right = 780.0
-offset_bottom = 520.0
+offset_bottom = 527.0
 theme_override_colors/font_color = Color(0.58, 0.72, 0.75, 1)
 theme_override_font_sizes/font_size = 16
-text = "Starter scene - implement the game to begin playing"
+text = "Game Over
+Press Space to restart"
 horizontal_alignment = 1

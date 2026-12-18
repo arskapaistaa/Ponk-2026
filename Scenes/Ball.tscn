@@ -1,13 +1,16 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene format=3 uid="uid://bi1vm31rc7mgr"]
+
+[ext_resource type="Script" uid="uid://c1ptk0ukrb3sp" path="res://Code/Ball.cs" id="1_7nh6h"]
 
 [sub_resource type="CircleShape2D" id="BallShape"]
 radius = 8.0
 
-[node name="Ball" type="CharacterBody2D"]
+[node name="Ball" type="CharacterBody2D" unique_id=1825578071]
+script = ExtResource("1_7nh6h")
 
-[node name="Visual" type="Polygon2D" parent="."]
-polygon = PackedVector2Array(0, -8, 5.657, -5.657, 8, 0, 5.657, 5.657, 0, 8, -5.657, 5.657, -8, 0, -5.657, -5.657)
+[node name="Visual" type="Polygon2D" parent="." unique_id=636302449]
 color = Color(1, 0.78, 0.36, 1)
+polygon = PackedVector2Array(0, -8, 5.657, -5.657, 8, 0, 5.657, 5.657, 0, 8, -5.657, 5.657, -8, 0, -5.657, -5.657)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=455542660]
 shape = SubResource("BallShape")
